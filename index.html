@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Health Tracker | Bagda Raveena 240905040002</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="light-mode">
+
+    <!-- Header -->
+    <header class="bg-success text-white text-center py-4">
+        <h1>Your Health Diary</h1>
+        <p>Name: Bagda Raveena | Enrollment No: 240905040002</p>
+    </header>
+
+    <main class="container my-4">
+        <div class="row g-4">
+
+            <!-- Water Tracker -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3><i class="fas fa-tint text-info"></i> Water</h3>
+                        <h4 id="waterCount">0</h4>
+                        <p>Glass</p>
+                        <button class="btn btn-outline-info btn-sm" onclick="updateWater(-1)">-</button>
+                        <button class="btn btn-info btn-sm" onclick="updateWater(1)">+</button>
+                        <p class="mt-2">Goal: 8 Glass</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise Tracker -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3><i class="fas fa-dumbbell text-warning"></i> Exercise</h3>
+                        <h4 id="exerciseMinutes">0</h4>
+                        <p>Minutes</p>
+                        <button class="btn btn-outline-warning btn-sm" onclick="updateExercise(15)">+15 Min</button>
+                        <button class="btn btn-warning btn-sm" onclick="updateExercise(30)">+30 Min</button>
+                        <p class="mt-2">Goal: 60 Minutes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calorie Tracker -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3><i class="fas fa-utensils text-success"></i> Calories</h3>
+                        <h4 id="calories">0</h4>
+                        <p>Calories</p>
+                        <input type="number" id="calorieInput" class="form-control mb-2" placeholder="Add Calories">
+                        <button class="btn btn-success btn-sm" onclick="addCalories()">Add</button>
+                        <p class="mt-2">Goal: 2000 Calories</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weight Tracker -->
+            <div class="col-md-12">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3><i class="fas fa-weight-scale"></i> Weight Tracker</h3>
+                        <canvas id="weightChart" height="100"></canvas>
+                        <div class="input-group mt-3">
+                            <input type="number" id="weightInput" class="form-control" placeholder="Enter Weight (kg)">
+                            <button class="btn btn-primary" onclick="addWeight()">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p>Health Partner - Bagda Raveena | Enrollment No: 240905040002</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Water Tracker
+        let water = 0;
+        function updateWater(val) {
+            water = Math.max(0, water + val);
+            document.getElementById("waterCount").innerText = water;
+        }
+
+        // Exercise Tracker
+        let exercise = 0;
+        function updateExercise(val) {
+            exercise += val;
+            document.getElementById("exerciseMinutes").innerText = exercise;
+        }
+
+        // Calorie Tracker
+        let calories = 0;
+        function addCalories() {
+            let input = document.getElementById("calorieInput").value;
+            if(input) {
+                calories += parseInt(input);
+                document.getElementById("calories").innerText = calories;
+                document.getElementById("calorieInput").value = "";
+            }
+        }
+
+        // Weight Tracker (Chart.js)
+        let weightData = [72, 71.5, 71];
+        let weightLabels = ["Day 1", "Day 2", "Day 3"];
+
+        const ctx = document.getElementById("weightChart").getContext("2d");
+        const weightChart = new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: weightLabels,
+                datasets: [{
+                    label: "Weight (kg)",
+                    data: weightData,
+                    borderColor: "#007bff",
+                    backgroundColor: "rgba(0,123,255,0.1)",
+                    fill: true,
+                    tension: 0.3
+                }]
+            }
+        });
+
+        function addWeight() {
+            let newWeight = document.getElementById("weightInput").value;
+            if(newWeight) {
+                weightData.push(parseFloat(newWeight));
+                weightLabels.push("Day " + (weightLabels.length+1));
+                weightChart.update();
+                document.getElementById("weightInput").value = "";
+            }
+        }
+    </script>
+</body>
+</html>
